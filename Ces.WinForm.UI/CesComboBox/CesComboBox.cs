@@ -1,5 +1,4 @@
 ﻿using Ces.WinForm.UI.Infrastructure;
-using Microsoft.DotNet.DesignTools.Protocol.Values;
 using System.ComponentModel;
 
 namespace Ces.WinForm.UI.CesComboBox
@@ -12,8 +11,7 @@ namespace Ces.WinForm.UI.CesComboBox
         {
             InitializeComponent();
             ChildContainer = pnlContainer;
-            SetOptionButtonVisibility();
-            //InitializePopup();
+            SetOptionButtonVisibility();            
         }
 
         public event EventHandler<Events.CesSelectionChangeEvent> CesSelectedItemChanged;
@@ -919,6 +917,9 @@ namespace Ces.WinForm.UI.CesComboBox
                         CesSelectedItem = row;
                         return;
                     }
+
+                //اگرجستجو به نتیجه نرسید باید مقدار انتخابی قبلی نول شود
+                CesSelectedItem = null;
             }
 
             // Ensure CesDataSource is not null
@@ -968,6 +969,9 @@ namespace Ces.WinForm.UI.CesComboBox
                         CesSelectedItem = row;
                         return;
                     }
+
+                //اگرجستجو به نتیجه نرسید باید مقدار انتخابی قبلی نول شود
+                CesSelectedItem = null;
             }
 
             // Ensure CesDataSource is not null
@@ -1022,6 +1026,9 @@ namespace Ces.WinForm.UI.CesComboBox
                         CesSelectedItem = row;
                         return;
                     }
+
+                //اگرجستجو به نتیجه نرسید باید مقدار انتخابی قبلی نول شود
+                CesSelectedItem = null;
             }
 
             // Ensure CesDataSource is not null
@@ -1037,6 +1044,7 @@ namespace Ces.WinForm.UI.CesComboBox
                     continue;
 
                 var propertyInfo = item.GetType().GetProperty(propertyName);
+
                 if (propertyInfo == null)
                     continue;
 
