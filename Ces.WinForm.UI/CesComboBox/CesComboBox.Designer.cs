@@ -168,6 +168,7 @@
             txtSelectedItem.Name = "txtSelectedItem";
             txtSelectedItem.Size = new Size(138, 16);
             txtSelectedItem.TabIndex = 2;
+            txtSelectedItem.KeyDown += txtSelectedItem_KeyDown;
             // 
             // CesComboBox
             // 

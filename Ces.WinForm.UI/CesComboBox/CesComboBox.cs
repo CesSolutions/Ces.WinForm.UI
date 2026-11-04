@@ -11,7 +11,7 @@ namespace Ces.WinForm.UI.CesComboBox
         {
             InitializeComponent();
             ChildContainer = pnlContainer;
-            SetOptionButtonVisibility();            
+            SetOptionButtonVisibility();
         }
 
         public event EventHandler<Events.CesSelectionChangeEvent> CesSelectedItemChanged;
@@ -61,6 +61,19 @@ namespace Ces.WinForm.UI.CesComboBox
         //        this.ResumeLayout(true);
         //    }
         //}
+
+        private bool cesLock { get; set; }
+        [System.ComponentModel.Category("CesComboBox")]
+        public bool CesLock
+        {
+            get { return cesLock; }
+            set
+            {
+                cesLock = value;
+                this.txtSelectedItem.ReadOnly = value;
+                this.btnOpen.Enabled = !value;
+            }
+        }
 
         private bool cesMultiColumnMode { get; set; }
         [System.ComponentModel.Category("CesComboBox")]
@@ -1071,6 +1084,14 @@ namespace Ces.WinForm.UI.CesComboBox
                 return null;
 
             return txtSelectedItem.Text;
+        }
+
+        private void txtSelectedItem_KeyDown(object sender, KeyEventArgs e)
+        {            
+            if (CesLock || e.KeyCode != Keys.Enter)
+                return;
+
+            GoToDisplayMember(txtSelectedItem.Text);
         }
 
         #endregion Public Methods
